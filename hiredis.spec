@@ -11,6 +11,7 @@ License:	BSD
 URL:		https://github.com/redis/hiredis/
 Source0:	https://github.com/redis/hiredis/archive/v%{version}.tar.gz
 
+BuildRequires:	make
 %description 
 Hiredis is a minimalistic C client library for the Redis database.
 
