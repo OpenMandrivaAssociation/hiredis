@@ -1,10 +1,11 @@
+%define soname 1.5.0
 %define major 1
 %define libname %mklibname hiredis
 %define develname %mklibname hiredis -d
 
 Summary:	A minimalistic C client library for Redis
 Name:		hiredis
-Version:	1.4.0
+Version:	1.5.1
 Release:	1
 Group:		System/Libraries
 License:	BSD
@@ -26,8 +27,8 @@ Hiredis is a minimalistic C client library for the Redis database.
 %package -n	%{develname}
 Summary:        Header files and libraries for hiredis C development
 Group:          Development/C
-Requires:	%{libname} >= %{version}-%{release}
-Provides:	hiredis-devel = %{version}-%{release}
+Requires:	%{libname} = %{EVRD}
+Provides:	hiredis-devel = %{EVRD}
 
 %description -n	%{develname}
 This package contains the header files and libraries to develop applications
@@ -45,7 +46,8 @@ rm %{buildroot}%{_libdir}/*.a
 
 %files -n %{libname}
 %doc COPYING
-%{_libdir}/lib*.so.%{major}*
+%{_libdir}/libhiredis.so.%{soname}
+%{_libdir}/libhiredis.so.%{major}
 
 %files -n %{develname}
 %doc README.md
